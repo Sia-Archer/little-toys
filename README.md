@@ -4,7 +4,11 @@
 
 ## 01　雪夜来信 · Snow Post
 
-**[去找黑猫玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[把雪搬到自己的聊天框](./snow-post/README.md)
+**[去找黑猫玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[看高清演示 ↗](https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4)　·　[把雪搬到自己的聊天框](./snow-post/README.md)
+
+<p align="center">
+  <a href="https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4"><img src="./snow-post/media/demo.webp" width="300" alt="雪夜来信：黑猫回扔雪球、堆雪人和放烟花，点击观看高清演示"></a>
+</p>
 
 输入框上积了一层雪。横着搓出一颗，往黑猫那边一抛，小心它扔回来。
 
