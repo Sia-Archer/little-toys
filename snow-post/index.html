@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雪夜来信 · Snow Post</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#213253;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#fffbf4}
+main{height:100vh;height:100dvh;position:relative;overflow:hidden;isolation:isolate}
+#town{position:absolute;width:100%;height:100%;inset:0;z-index:-1}
+.wrap{width:min(100% - 36px,540px);height:100%;margin:auto;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 28px) 0 calc(env(safe-area-inset-bottom) + 24px)}
+header,form,.line,.tools{display:flex;align-items:center}
+header{justify-content:space-between;margin:0 0 12px}
+.brand{text-align:center;text-shadow:0 2px 14px #15204388}
+h1{font-family:Georgia,"Songti SC",serif;margin:0;font-size:20px;letter-spacing:.2em;padding-left:.2em}
+small{font:10px Georgia;letter-spacing:.23em;color:#ffdda5;display:block;margin-top:2px}
+button,input{font:inherit;color:inherit;border:none;background:transparent;outline-offset:3px}
+button{display:grid;place-items:center;cursor:pointer;transition:transform .18s;background:#ffffff16;border:1px solid #ffffff40;border-radius:50%;width:38px;height:38px;-webkit-tap-highlight-color:transparent;backdrop-filter:blur(10px)}
+button:active{transform:scale(.91)}
+svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#letters{overflow:auto;scrollbar-width:none;min-height:0;flex:0 1 auto;overscroll-behavior:contain;scroll-snap-type:y proximity;padding:3px 0 10px;mask-image:linear-gradient(0deg,black calc(100% - 12px),transparent calc(100% - 4px))}
+.line:last-child{margin-bottom:0;scroll-snap-align:end;scroll-margin-block-end:10px}
+.line{gap:8px;margin:12px 2px;align-items:flex-end;animation:arrive .35s ease-out}
+@keyframes arrive{from{opacity:0;transform:translateY(6px)}}
+.line p{margin:0;max-width:78%;font-size:14px;line-height:20px;padding:6px 13px;background:#fffaf0ef;box-shadow:0 4px 14px #1d234516;border-radius:18px;color:#27354a;overflow-wrap:anywhere}
+.line.me{justify-content:flex-end}
+.me p{background:#ffdee0f5;color:#49323b}
+.cat{width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 1px #fff9;background:#ffcd9d}
+.me .cat{transform:scaleX(-1);background:#b5d9df;--fur:#fff9ed;--eye:#484353;--scarf:#326778}
+.wrap::after{content:"";flex:0 0 clamp(100px,36%,270px)}
+form{order:1;flex:none;gap:6px;height:54px;padding:8px;margin-top:auto;background:#f9f9ffef;color:#3d4760;border-radius:22px;box-shadow:0 10px 44px #19243d52,inset 0 0 0 1px #fff8}
+input{font-size:16px;min-width:0;flex:1;padding:0 4px}
+input::placeholder{color:#737c92;font-size:13px}
+form button{background:#e3e9f5;border:0;flex:none}
+#fire{color:#b43e48;background:#ffe2df}
+#send{background:#394963;color:white}
+dialog{color:#333e58;border:none;border-radius:28px;padding:24px;max-width:min(90%,355px);background:#fffafa}
+dialog h2{font:600 22px "Songti SC",serif;margin:0 0 16px}
+dialog p{line-height:1.8}
+dialog button{width:100%;background:#394963;color:#fff;border-radius:25px}
+dialog::backdrop{background:#1020417a;backdrop-filter:blur(6px)}
+.cat use{transform-origin:center;transform-box:fill-box}
+@media(prefers-reduced-motion:no-preference){
+  .cat use{transition:translate .16s;translate:var(--dx,0px) var(--dy,0px)}
+  .watching .cat use{translate:0 -2.5px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .talk use{animation:talk .24s ease-in-out 3}
+  .talk .mouth{animation:mouth .24s ease-in-out 3}
+  .hit use{animation:bump .38s ease-out}
+  @keyframes talk{50%{transform:translateY(-1.8px) rotate(-6deg)}}
+  @keyframes mouth{0%,100%{opacity:0}50%{opacity:1}}
+  @keyframes bump{30%{transform:translate(-4px,3px) rotate(-18deg) scale(.82)} 70%{transform:translate(1px,-1px) rotate(6deg)}}
+}
+@media(max-height:760px){header{margin:0 0 4px}.line{margin:10px 2px}.wrap{padding-top:calc(12px + env(safe-area-inset-top))}}
+@media(max-height:610px){header{margin-bottom:3px}.wrap{padding-block:10px}form{height:52px}}
+@media(min-width:480px), (pointer:fine) and (min-width:400px){
+  body{min-height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 85%,#53546e 0%,transparent 62%),linear-gradient(160deg,#17253d,#2e3856 60%,#232d45)}
+  main{width:clamp(320px,51dvh,356px);height:min(700px,100dvh - 36px);border-radius:26px;box-shadow:0 18px 52px #09142a59,0 0 0 1px #ffffff21}
+  .wrap{width:calc(100% - 30px);padding:18px 0}
+  header{margin-bottom:6px}
+  .line{margin-block:9px}
+  input{font-size:14px}
+  input::placeholder{font-size:12px}
+}
+@media(max-width:350px),(max-height:480px){
+  .wrap{width:calc(100% - 24px);padding-block:10px}
+  form{gap:3px;padding:6px}
+  input::placeholder{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.line{animation:none}}
+</style></head>
+<body>
+<main id="scene">
+<canvas id="town" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute;width:0;height:0"><symbol id="kitten" viewBox="0 0 48 48" stroke="none">
+<path fill="var(--fur,#363242)" d="M6 39Q1 30 7 21L8 7Q9 4 20 13Q26 12 31 14L41 8L42 23Q48 43 27 45Z"/>
+<path fill="#ef9f94" d="M10 17L11 10L16 15ZM34 16L39 12L39 19Z"/>
+<g fill="var(--eye,#fff6c9)"><ellipse cx="20" cy="25" rx="2" ry="3"/><ellipse cx="35" cy="25" rx="2" ry="3"/></g>
+<path d="M25 28h6l-3 3z" fill="#e99489"/><path stroke="var(--scarf,#cf3f42)" stroke-width="8" d="M9 38Q26 43 40 38M16 40L11 48"/>
+<path fill="#fff1c0" d="M19 39h3l-1 6h-3z"/></symbol></svg>
+<div class="wrap">
+<header><button id="reset" aria-label="重新铺雪" title="重新铺雪"><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg></button>
+<div class="brand"><h1>雪夜来信</h1><small>✦ SNOW POST ✦</small></div>
+<button id="help" aria-label="怎么玩" title="怎么玩"><svg viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5c-1.5.8-2 1.5-2 3M12 18h.1"/></svg></button></header>
+<section id="letters" aria-live="polite">
+<div class="line"><svg class="cat"><use href="#kitten"/></svg><p>喂，你的输入框上积雪了。</p></div>
+<div class="line me"><p>那我能扔你吗？</p><svg class="cat"><use href="#kitten"/></svg></div>
+<div class="line"><svg class="cat"><use href="#kitten"/></svg><p>行啊。砸中了我可要扔回去。</p></div>
+</section>
+<form><button type="button" id="build" aria-label="堆好或搓散雪人" title="堆好或搓散雪人"><svg viewBox="0 0 24 24"><circle cx="12" cy="16" r="6"/><circle cx="12" cy="6" r="4"/><path d="M7 15L2 11m15 4 5-4M8 10h8m-4 5h.1m-.1 3h.1"/></svg></button>
+<button type="button" id="fire" aria-label="放烟花" title="放烟花"><svg viewBox="0 0 24 24"><path d="M10 2v4m0 8v4M2 10h4m8 0h4M4.4 4.4l2.8 2.8m5.6 5.6 1.6 1.6M4.4 15.6l2.8-2.8m5.6-5.6 2.8-2.8M19 14v8m-4-4h8"/></svg></button>
+<input maxlength="160" placeholder="试试：回扔、堆雪人、放烟花" aria-label="写给小猫（仅本页）" autocomplete="off"><button id="send" aria-label="发送"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
+</div></main>
+<dialog><h2>雪夜的玩法</h2><p>在输入框的雪沿上横着滚出小球，按住小球往上抛，或者拖高一点再松手，就能砸中小猫。</p><p>把一颗搬到另一颗顶上松手。两颗还能拆，第三颗才变雪人。横搓雪人，它就散回三颗球。</p><p>在输入框里发送「回扔」「堆雪人」「放烟花」，黑猫会回话并做动作。输入框边的雪人和烟花按钮是你自己玩。</p><p style="font-size:13px">这是单机试玩，小猫按固定台词回答。文字只留在当前页面。</p><button>我去试试</button></dialog>
+<script src="snow.js"></script>
+<script>
+const $=s=>document.querySelector(s)
+function town(){
+  const a=$('#town'),w=a.clientWidth,h=a.clientHeight,k=Math.min(devicePixelRatio,2),c=a.getContext('2d')
+  a.width=w*k;a.height=h*k;c.scale(k,k)
+  let seed=2412
+  const rand=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)
+  function path(color,...p){c.fillStyle=color;c.beginPath();for(let i=0;i<p.length;i+=2)c.lineTo(p[i],p[i+1]);c.closePath();c.fill()}
+  function dot(x,y,r,col){c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,7);c.fill()}
+  function halo(x,y,r,col){
+    const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,col);g.addColorStop(1,'#ffa36e00');dot(x,y,r,g)
+  }
+  const sky=c.createLinearGradient(0,0,0,h)
+  for(const [y,col] of [[0,'#152844'],[.41,'#45547d'],[.63,'#a67896'],[.74,'#ffbd9c'],[1,'#7d8ab3']])sky.addColorStop(y,col)
+  c.fillStyle=sky;c.fillRect(0,0,w,h)
+  for(let i=0;i<w*.46;i++){
+    const x=rand()*w,y=rand()*h*.64,r=.2+rand()
+    dot(x,y,r,'#fff7d9ad')
+    if(i%13===0){halo(x,y,15,'#fff5c366');path('#fff5cf',x,y-6,x+1,y-1,x+4,y,x+1,y+1,x,y+6,x-1,y+1,x-4,y,x-1,y-1)}
+  }
+  const mx=w*.87,my=h*.34,mr=Math.min(w*.056,29)
+  halo(mx,my,mr*4,'#fff4bc66')
+  c.fillStyle='#fff6d3';c.beginPath();c.arc(mx,my,mr,-.23,Math.PI*1.42);c.bezierCurveTo(mx-mr*.25,my+mr*.08,mx+mr*.45,my+mr*.4,mx+mr*.976,my-mr*.23);c.fill()
+  for(let j=0;j<3;j++){
+    const ridge=x=>h*(.68+.063*j+.04*Math.sin(x/137+j*3)+.014*Math.cos(x/53))
+    c.beginPath();c.moveTo(0,h)
+    for(let x=0;x<=w+4;x+=4)c.lineTo(x,ridge(x))
+    c.lineTo(w,h);c.fillStyle=['#997e99','#666987','#454e70'][j];c.fill()
+    for(let x=0;x<w;x+=4+rand()*8){
+      const y=ridge(x),z=rand()*25+6
+      path(['#997e99','#666987','#454e70'][j],x-5,y+2,x,y-z,x+7,y+2)
+    }
+  }
+  function pine(x,y,z,lights=false){
+    c.save();c.translate(x,y);c.scale(z/120,z/120)
+    c.fillStyle='#39364a';c.fillRect(-3,-100,6,100)
+    for(let i=4;i>=0;i--){
+      const r=14+i*5,top=-120+i*15,b=top+36+i*3
+      path('#233952',0,top,-r,b,-r*.5,b-3,-r*.6,b+3,0,b-3,r*.7,b+3,r*.6,b-4,r,b)
+      path(i===0?'#f8ebf3':'#b9c7e4',0,top-2,-r*.89,b-5,-r*.26,b-13,-r*.4,b-6,r*.41,b-18,r*.85,b-6)
+      if(lights)for(let m=0;m<5;m++){
+        const u=(m/5-.4)*r*1.7,v=b-2-6*Math.sin(m+2)
+        halo(u,v,9,'#ffb94ddd');dot(u,v,1.45,m%3?'#ffe7a6':'#ffa080')
+      }
+    }
+    if(lights){halo(0,-120,18,'#ffe583');dot(0,-120,3,'#fff6c0')}
+    c.restore()
+  }
+  function cabin(x,y,z){
+    c.save();c.translate(x,y);c.scale(z,z)
+    c.fillStyle='#563b4b';c.fillRect(15,-65,10,42);c.fillStyle='#d5dcf1';c.fillRect(13,-67,14,5)
+    path('#754854',-38,22,-38,-32,0,-59,38,-32,38,22)
+    path('#47364b',-48,-28,0,-68,48,-28,38,-26,0,-53,-39,-25)
+    path('#fcebf0',-49,-31,-45,-40,0,-73,45,-39,50,-31,40,-33,0,-61,-40,-31)
+    for(let u of [-23,23]){
+      halo(u,-17,27,'#ff9d43ad');c.fillStyle='#ffe3a0';c.fillRect(u-7,-25,14,16);c.fillStyle='#985b46';c.fillRect(u-1,-25,2,16);c.fillRect(u-7,-18,14,2)
+    }
+    c.fillStyle='#352e43';c.fillRect(-7,-21,14,42);dot(3,-9,1,'#ffe094');halo(0,-39,22,'#ff95389c');dot(0,-39,5,'#ffe7ad');c.restore()
+  }
+  for(let x=-20;x<w+30;x+=32+rand()*26)pine(x,h*.86,25+rand()*72)
+  for(let x=w/2-75;x>-80;x-=120)cabin(x,h*.856,.82+.25*rand())
+  for(let x=w/2+67;x<w+100;x+=118)cabin(x,h*.852,.75+.32*rand())
+  for(let side of [0,1]){
+    const x=side?w:0,dir=side?-1:1
+    pine(x+dir*w*.12,h*.85,h*.19)
+    pine(x+dir*w*.045,h*.88,h*(side?.293:.33),true)
+  }
+  for(let j=0;j<3;j++){
+    c.beginPath();c.moveTo(0,h)
+    for(let x=0;x<=w+5;x+=5)c.lineTo(x,h*(.837+j*.049+.024*Math.sin(x/137+j*2)))
+    c.lineTo(w,h);c.fillStyle=['#e2dceb','#becce6','#99acd0'][j];c.fill()
+  }
+  for(let i=0;i<w*.22;i++){const x=rand()*w,y=h*(.87+rand()*.13);dot(x,y,rand()*1.5,'#fff9')}
+}
+new ResizeObserver(town).observe($('#scene'))
+const chat=$('#letters')
+const white=$('.line.me').cloneNode(true),black=$('.line:not(.me)').cloneNode(true)
+const phrases=new Map([['回扔','snowball'],['扔雪球','snowball'],['堆雪人','snowman'],['放烟花','firework']])
+let reply,paired,building,watchTimer
+let following=true
+chat.addEventListener('scroll',()=>{following=chat.scrollHeight-chat.clientHeight-chat.scrollTop<=2})
+new ResizeObserver(()=>{if(following)chat.scrollTop=chat.scrollHeight}).observe(chat)
+function watchSky(){
+  clearTimeout(watchTimer)
+  chat.classList.add('watching')
+  watchTimer=setTimeout(()=>chat.classList.remove('watching'),3150)
+}
+function glance(e){
+  for(const selector of ['.line.me','.line:not(.me)']){
+    const rows=chat.querySelectorAll(selector)
+    const cat=rows[rows.length-1]?.querySelector('.cat')
+    if(!cat)continue
+    const b=cat.getBoundingClientRect(),dx=e.clientX-b.left-b.width/2,dy=e.clientY-b.top-b.height/2
+    const factor=2.6/Math.max(40,Math.hypot(dx,dy))
+    cat.style.setProperty('--dx',(selector==='.line.me'?-1:1)*dx*factor+'px')
+    cat.style.setProperty('--dy',dy*factor+'px')
+  }
+}
+function relax(){
+  chat.querySelectorAll('.cat[style]').forEach(cat=>{
+    cat.style.removeProperty('--dx');cat.style.removeProperty('--dy')
+  })
+}
+$('#scene').addEventListener('pointermove',e=>{if(e.buttons===1)glance(e)})
+for(const event of ['pointerup','pointercancel'])document.addEventListener(event,relax)
+function append(text,mine=false){
+  const row=(mine?white:black).cloneNode(true)
+  row.dataset.extra='';row.querySelector('p').textContent=text
+  if(!mine){
+    const cat=row.querySelector('.cat')
+    cat.classList.add('talk')
+    cat.insertAdjacentHTML('beforeend','<ellipse class="mouth" cx="18.7" cy="22.4" rx="1.7" ry="2" stroke="none" fill="#ffad9c" opacity="0"/>')
+  }
+  following=true;chat.append(row);chat.scrollTop=chat.scrollHeight
+}
+function respond(type,auto=false){
+  if(type==='snowball'){
+    clearTimeout(reply)
+    // A volley needs one line of dialogue, not a new message on every hit.
+    if(!auto || !chat.lastElementChild.hasAttribute('data-volley')){
+      append(auto?'好哇，别躲。':'那你可别躲。')
+      if(auto)chat.lastElementChild.dataset.volley=''
+    }
+    const toss=()=>post.receive('snowball')
+    if(auto)reply=setTimeout(toss,360)
+    else toss()
+  }else if(type==='snowman'){
+    clearTimeout(building)
+    if(auto&&(!post.hasLocal||post.hasGuest))return
+    const replay=post.hasGuest
+    const ok=post.receive(type)
+    append(ok?(replay?'这回看仔细啦，帽尖朝左。':post.hasLocal?'旁边给我留点位置。':'看好啦，先滚一颗大的。'):'雪地好挤，给我腾个位置呀。')
+  }else if(type==='firework'){
+    clearTimeout(paired)
+    append(auto?'我也来，金色旁边留给我。':'抬头，粉色这朵给你。')
+    watchSky();post.receive(type)
+  }
+}
+const post=SnowPost({root:$('#scene'),ledge:$('form'),
+  target:'#letters .line:not(.me) .cat',replyTarget:'#letters .me .cat',
+  skyTop:()=>chat.getBoundingClientRect().bottom-$('#scene').getBoundingClientRect().top+5,
+  onBuild(){
+    clearTimeout(building)
+    building=setTimeout(()=>respond('snowman',true),580)
+  },
+  onImpact(cat){
+    if(!cat)return
+    cat.classList.remove('hit')
+    void cat.getBoundingClientRect()
+    cat.classList.add('hit')
+  },
+  onEvent(type){
+    if(type==='snowball'){
+      clearTimeout(reply);reply=setTimeout(()=>respond(type,true),200)
+    }else if(type==='firework'){
+      watchSky();clearTimeout(paired);paired=setTimeout(()=>respond(type,true),3880)
+    }
+  }
+})
+$('#reset').onclick=()=>{
+  clearTimeout(reply);clearTimeout(paired);clearTimeout(building)
+  clearTimeout(watchTimer);chat.classList.remove('watching');relax()
+  following=true;post.reset();chat.querySelectorAll('[data-extra]').forEach(n=>n.remove())
+  chat.querySelectorAll('.hit').forEach(cat=>cat.classList.remove('hit'))
+}
+$('#help').onclick=()=>$('dialog').showModal()
+$('dialog button').onclick=()=>$('dialog').close()
+$('#build').onclick=()=>post.toggle()
+$('#fire').onclick=()=>post.fire()
+function send(text){
+  if(!text)return
+  append(text,true)
+  const key=text.replace(/[！!。？?]+$/,'')
+  const type=phrases.get(key)
+  if(type)respond(type)
+  else if(/你好|嗨|哈喽/.test(key))append('嗨，来陪我玩雪呀。')
+  else append('我会扔雪球、堆雪人，还会放烟花。')
+}
+$('form').onsubmit=e=>{
+  e.preventDefault()
+  const box=$('input'),text=box.value.trim()
+  if(!text)return
+  box.value='';box.blur();send(text)
+}
+</script>
+</body></html>
