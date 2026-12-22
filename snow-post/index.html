@@ -28,6 +28,8 @@ svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.7;stroke-linecap:r
 .me .cat{transform:scaleX(-1);background:#b5d9df;--fur:#fff9ed;--eye:#484353;--scarf:#326778}
 .wrap::after{content:"";flex:0 0 clamp(100px,36%,270px)}
 form{order:1;flex:none;gap:6px;height:54px;padding:8px;margin-top:auto;background:#f9f9ffef;color:#3d4760;border-radius:22px;box-shadow:0 10px 44px #19243d52,inset 0 0 0 1px #fff8}
+form:has(input:focus){margin-bottom:16px}
+@media(prefers-reduced-motion:no-preference){form{transition:margin-bottom .22s ease-out}}
 input{font-size:16px;min-width:0;flex:1;padding:0 4px}
 input::placeholder{color:#737c92;font-size:13px}
 form button{background:#e3e9f5;border:0;flex:none}
@@ -91,7 +93,7 @@ dialog::backdrop{background:#1020417a;backdrop-filter:blur(6px)}
 <button type="button" id="fire" aria-label="放烟花" title="放烟花"><svg viewBox="0 0 24 24"><path d="M10 2v4m0 8v4M2 10h4m8 0h4M4.4 4.4l2.8 2.8m5.6 5.6 1.6 1.6M4.4 15.6l2.8-2.8m5.6-5.6 2.8-2.8M19 14v8m-4-4h8"/></svg></button>
 <input maxlength="160" placeholder="试试：回扔、堆雪人、放烟花" aria-label="写给小猫（仅本页）" autocomplete="off"><button id="send" aria-label="发送"><svg viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button></form>
 </div></main>
-<dialog><h2>雪夜的玩法</h2><p>在输入框的雪沿上横着滚出小球，按住小球往上抛，或者拖高一点再松手，就能砸中小猫。</p><p>把一颗搬到另一颗顶上松手。两颗还能拆，第三颗才变雪人。横搓雪人，它就散回三颗球。</p><p>在输入框里发送「回扔」「堆雪人」「放烟花」，黑猫会回话并做动作。输入框边的雪人和烟花按钮是你自己玩。</p><p style="font-size:13px">这是单机试玩，小猫按固定台词回答。文字只留在当前页面。</p><button>我去试试</button></dialog>
+<dialog><h2>雪夜的玩法</h2><p>在输入框的雪沿上横着滚出小球，按住小球往上抛，或者拖高一点再松手，就能砸中小猫。</p><p>点一下输入框，停着的雪球会碎成一小堆雪，还能重新滚。堆好的雪人会留下。</p><p>把一颗搬到另一颗顶上松手。两颗还能拆，第三颗才变雪人。横搓雪人，它就散回三颗球。</p><p>在输入框里发送「回扔」「堆雪人」「放烟花」，黑猫会回话并做动作。输入框边的雪人和烟花按钮是你自己玩。</p><p style="font-size:13px">这是单机试玩，小猫按固定台词回答。文字只留在当前页面。</p><button>我去试试</button></dialog>
 <script src="snow.js"></script>
 <script>
 const $=s=>document.querySelector(s)

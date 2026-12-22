@@ -34,16 +34,57 @@
     let W,H,L,R,Y,balls=[],man=null,guest=null,drag=null,shots=[],flowers=[],chips=[],frame,look=-5000
     const figures=()=>[man,guest].filter(Boolean)
     const now=()=>performance.now()
+    // Follow a translating composer too, not just changes to its size.
+    let restY,ratio,crumbs=[]
+    const pile=new Float32Array(129)
     function scale(){
       const a=root.getBoundingClientRect(),b=ledge.getBoundingClientRect(),k=Math.min(devicePixelRatio,2)
-      if(!a.width || !b.width)return
-      const oldL=L,oldR=R
-      W=a.width;H=a.height;L=b.left-a.left+20;R=b.right-a.left-20;Y=b.top-a.top-2
-      layer.width=Math.round(W*k);layer.height=Math.round(H*k);c.setTransform(k,0,0,k,0,0)
+      if(!a.width||!a.height||b.width<=40)return
+      const left=b.left-a.left+20,right=b.right-a.left-20,y=b.top-a.top-2
+      const resize=W!==a.width||H!==a.height||ratio!==k
+      if(!resize&&L===left&&R===right&&Y===y)return
+      if(resize){
+        W=a.width;H=a.height;ratio=k
+        layer.width=Math.round(W*k);layer.height=Math.round(H*k);c.setTransform(k,0,0,k,0,0)
+      }
+      if(R>L&&(L!==left||R!==right)){
+        for(const v of [...balls,...figures()])v.x=left+(v.x-L)*(right-left)/(R-L)
+      }
+      L=left;R=right;Y=y
       Object.assign(rail.style,{left:L-15+'px',top:Y-37+'px',width:R-L+30+'px',height:'42px'})
-      drag=null
-      if(oldR>oldL)for(const v of [...balls,...figures()]) v.x=L+(v.x-oldL)*(R-L)/(oldR-oldL)
+      if(restY==null||drag||!balls.length)restY=Y
+      if(Math.abs(restY-Y)>=10)breakBalls()
       hit()
+    }
+
+    // Heights and fragment trajectories use the moving rim as their origin.
+    const column=x=>clamp(Math.round((x-L)*128/(R-L)),0,128)
+    function breakBalls(){
+      const t=now()
+      for(const b of balls){
+        for(let i=0;i<9;i++){
+          const side=(i-4)/4
+          crumbs.push({t,x:b.x+side*b.r*.65,h:b.y+rand(-.35,.35)*b.r,
+            vx:side*b.r*5,vy:rand(52,122),r:rand(.13,.30)*b.r})
+        }
+      }
+      balls=[];restY=Y
+    }
+    function settle(t){
+      if(!crumbs.length)return
+      crumbs=crumbs.filter(p=>{
+        const dt=Math.max(0,(t-p.t)/1000)
+        const x=clamp(p.x+p.vx*Math.min(dt,.48),L,R),j=column(x)
+        const h=p.h+dt*(p.vy-370*dt)
+        if(!motion.matches&&h>5+pile[j]){
+          dot(x,Y-h,p.r,'#f8fcff',p.r*.85)
+          return true
+        }
+        for(let i=Math.max(0,j-4);i<=Math.min(128,j+4);i++){
+          pile[i]=Math.min(9,pile[i]+p.r*.5*(1-Math.abs(i-j)/5))
+        }
+        return false
+      })
     }
     function hit(){
       rail.replaceChildren()
@@ -56,6 +97,7 @@
     function add(x,r){const b={x,r,y:r};balls.push(b);return b}
     function reset(){
       balls=[];drag=man=guest=null;shots=[];flowers=[];chips=[];look=-5000;partner=null
+      crumbs=[];pile.fill(0);restY=Y
       const x=(L+R)/2
       add(x-48,13);add(x,15);add(x+48,12);hit()
     }
@@ -139,6 +181,8 @@
       if(d.rolling){
         const x=clamp(p.x,L+15,R-15),r=Math.min(15,b.r+Math.abs(x-b.x)*.085)
         if(free(x,r,b)){b.x=x;b.r=b.y=r}
+        const j=column(b.x)
+        pile.fill(0,Math.max(0,j-5),j+6)
         d.x=b.x;d.y=b.y
       }else{
         d.x=clamp(p.x,L+b.r,R-b.r);d.y=clamp(p.y,b.r,Y-b.r)
@@ -352,6 +396,7 @@
       c.restore()
     }
     function paint(t){
+      scale()
       c.clearRect(0,0,W,H)
       if(!motion.matches)snow(t/1000)
       if(flowers.length){
@@ -360,10 +405,11 @@
         for(const f of flowers)sparks(f,motion.matches?1.04-(f.t-look-870)/1000:(t-f.t)/1000)
         c.globalAlpha=1
       }
+      settle(t)
       // Snow follows the input's rounded top edge.
       c.fillStyle='#f8fcff';c.beginPath();c.moveTo(L-19,Y+17)
       c.quadraticCurveTo(L-13,Y-5,L,Y-6)
-      for(let x=L;x<R;x+=2)c.lineTo(x,Y-5+1.1*Math.sin(x*.17)+1.4*Math.cos(x*.07))
+      for(let x=L;x<R;x+=2)c.lineTo(x,Y-5-pile[column(x)]+1.1*Math.sin(x*.17)+1.4*Math.cos(x*.07))
       c.quadraticCurveTo(R+13,Y-5,R+19,Y+17);c.quadraticCurveTo(R+14,Y+2,R,Y+2)
       c.lineTo(L,Y+2);c.quadraticCurveTo(L-14,Y+2,L-19,Y+17);c.fill()
       for(const b of balls)if(b!==drag?.b)ball(b.x,Y-b.y,b.r)
@@ -389,7 +435,7 @@
       })
       frame=requestAnimationFrame(paint)
     }
-    const ro=new ResizeObserver(scale);ro.observe(root);ro.observe(ledge);scale();reset();frame=requestAnimationFrame(paint)
+    scale();reset();frame=requestAnimationFrame(paint)
     return {reset,refresh:scale,fire,scatter,
       get hasGuest(){return !!guest},get hasLocal(){return !!man},
       toggle(){if(man)scatter();else {balls=[];build()}},
@@ -398,7 +444,7 @@
         if(type==='firework')fire('rose')
         if(type==='snowman')return giftSnowman()
       },
-      destroy(){cancelAnimationFrame(frame);ro.disconnect();layer.remove();rail.remove()}
+      destroy(){cancelAnimationFrame(frame);layer.remove();rail.remove()}
     }
   }
 })()
