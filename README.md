@@ -10,7 +10,7 @@
 
 你堆好一只雪人，黑猫就挨着它再堆一只。两顶圣诞帽，一顶向左，一顶向右。**烟花一开，两只雪人会一起抬头看。**
 
-**[在线试玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[看演示视频 ↗](https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4)　·　[接入自己的聊天页](./snow-post/README.md)
+**[在线试玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[看演示视频 ↗](https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4)　·　[接入网页或 AI 聊天](./snow-post/README.md)
 
 <p align="center">
   <a href="https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4"><img src="./snow-post/media/demo.webp" width="300" alt="雪夜来信：黑猫回扔雪球、堆雪人和放烟花，点击观看高清演示"></a>
@@ -26,7 +26,7 @@
 
 ### 想让自己的聊天框也下雪？
 
-把 [snow.js](./snow-post/snow.js) 加到现有网页，指定聊天区、输入框和头像，就能在自己的界面里玩雪。要和朋友互扔雪球，还需接上你们已有的消息通道。[查看接入示例 →](./snow-post/README.md)
+只需引入 [snow.js](./snow-post/snow.js)，指定聊天区、输入框和头像。想让朋友或 AI 回扔雪球，还要用你自己的聊天通道收发动作。[查看接入分工和代码示例 →](./snow-post/README.md)
 
 ---
 

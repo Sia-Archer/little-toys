@@ -1,64 +1,95 @@
-# 雪夜来信 · Snow Post
+# Snow Post · 给现有聊天前端加上圣诞雪景
 
-给聊天框铺一点可以玩的雪。浏览器原生 JavaScript + Canvas，无依赖，不需要构建。
+在输入框上滚雪球，扔向对方头像，堆雪人、放烟花。你可以只装本地特效，也可以让聊天另一端的人或 AI 回扔雪球、送雪人、和你一起放烟花。
 
-## 先玩
+**只需引入 [snow.js](./snow.js)**（原生 JavaScript + Canvas，无依赖）。[黑猫试玩](https://sia-archer.github.io/little-toys/snow-post/) 的 [index.html](./index.html) 是参考实现，里面的聊天 UI、固定台词和自动回扔都不需要搬进你的项目。
 
-保持本目录内的文件在一起，直接打开 [index.html](./index.html)。也可以把两个文件按原路径放在同一个静态站点下。
+## 哪些已经做好，哪些要自己接？
 
-- 从雪沿的空白处横拖，滚出小球。拿住一颗往上或斜上方抛。也可以提起足够高再松手，不要求末尾速度。
-- 把小球放到另一颗的顶上再松手。上球能拿下来，第三颗放上去才长出雪人。
-- 在雪人身上横搓可以拆开。左上角重新铺雪，底部按钮一键堆雪人、放烟花。
-- 演示中的猫会自动回球、回一轮烟花。在输入框发送「回扔」「堆雪人」「放烟花」，黑猫会用固定台词回复并表演相应动作。底栏按钮代表你自己。输入文字只在本页显示，不存储、不上传。没有登录、统计、外链素材或聊天后端。
+|  | Snow Post 已提供 | 你的前端或后端负责 |
+| --- | --- | --- |
+| 聊天界面 | 绘制落雪和积雪，随容器尺寸调整 | 指定聊天区、输入框外壳和双方头像；保留自己的背景和消息 UI |
+| 本地操作 | 滚、抛、叠三颗成雪人、横搓拆开；烟花升空时雪人会抬头 | 把自己的烟花、雪人按钮绑定到组件；手势无需另写 |
+| 双向互动 | 抛出动作事件，播放对方的雪球、雪人和烟花 | 用现有聊天通道收发动作，区分会话、发送者和重复消息 |
+| AI 互动 | 和真人共用同一组动作接口 | 将事件传给模型，定义可选动作，解析模型回复或工具调用，显示文字气泡 |
 
-## 用在自己的页面
+**只做前两行就能在本机玩。** 组件不读取聊天内容，也不主动联网。只引入脚本不会通知对方，更不会自动调用模型。
 
-只需要 [snow.js](./snow.js)。聊天容器要有确定的尺寸并设置 position: relative，输入框外壳要在容器内，最好在输入框上方留约 100px 给雪人。示例：
+## 1. 把雪挂到现有聊天页
 
-~~~html
-<section id="chat" style="position:relative;height:75vh;background:#263858">
-  <span id="buddy" style="position:absolute;left:20px;top:30px">🐈</span>
-  <span id="me" style="position:absolute;right:20px;top:100px">🐇</span>
-  <div id="composer" style="position:absolute;bottom:24px;left:16px;right:16px;border-radius:22px;background:white;padding:16px">
-    <button id="spark">放烟花</button>
-    <input placeholder="打个招呼">
-  </div>
-</section>
-<script src="./snow.js"></script>
-<script>
-  const snow = SnowPost({
-    root: document.querySelector('#chat'),
-    ledge: document.querySelector('#composer'),
-    target: document.querySelector('#buddy'), // 对方头像
-    replyTarget: document.querySelector('#me'), // 自己的头像
-    // skyTop: () => 240, // 可选，聊天容器内留给消息的高度（像素）
-    onEvent(type) {
-      // 仅发出 snowball（命中时）、firework（按下时）
-      // 这里接你自己的消息通道。组件不读取输入内容或发送网络请求。
-      console.log(type)
-    }
+把 `snow.js` 放到项目的静态资源目录，用普通脚本加载（例如 `<script src="/snow.js"></script>`，路径按部署位置调整）。在聊天页挂载完成、能量到尺寸后运行下面的代码。**选择器换成你自己的**，不要再建一套聊天界面。
+
+~~~js
+function mountSnow(root, sendAction = () => {}) {
+  return window.SnowPost({
+    root,                                         // 聊天区外壳，不是滚动的消息列表
+    ledge: root.querySelector('.composer'),        // 输入框外壳，雪会积在它上面
+    target: '.message.other .avatar',              // 对方头像
+    replyTarget: '.message.mine .avatar',          // 自己的头像
+    onEvent: sendAction,                           // 'snowball' 或 'firework'
+    onBuild() { sendAction('snowman') }           // 堆雪人走单独的回调
   })
-  document.querySelector('#spark').onclick = () => snow.fire()
-</script>
+}
+
+const snow = mountSnow(document.querySelector('.chat-page'))
 ~~~
 
-| 调用 | 效果 |
-| --- | --- |
-| snow.receive('snowball') | 从对方头像扔到自己头像，不触发发送 |
-| snow.receive('firework') | 对方单独放粉色；自己刚放过金色（60 秒内）则金粉合放。不再触发发送 |
-| snow.fire('rose') | 只放粉色烟花，不发送 |
-| snow.receive('snowman') | 有空位时堆一只独立的雪人，返回是否成功 |
-| snow.toggle() / snow.scatter() | 一键堆好或拆开 / 单独拆开 |
-| snow.reset() | 重置积雪和小球 |
-| snow.refresh() | 容器大小变化会自动重算；输入框只改变位置时手动调用 |
-| snow.destroy() | 卸载页面前清理动画、观察器、交互层 |
+- **布局**：`root` 和 `ledge` 是 DOM 元素。外壳要有实际宽高并建立定位上下文（如 `position: relative`），输入框外壳放在里面，上方留约 100px 给雪人。只让内部消息列表滚动。
+- **头像**：推荐传相对于 `root` 的选择器，也支持元素、元素集合或返回它们的函数。组件在飞行时重新寻找可见头像；头像滚出屏幕或没有头像时，雪球落到聊天区对应一侧。想让被砸中的头像晃动，可在配置里用 `onImpact(element, incoming)` 加自己的动画，注意 element 可能为 null。
+- **按钮**：把 `snow.fire()` 绑到放烟花，`snow.toggle()` 绑到一键堆好或拆开。只想手动堆就不用加雪人按钮。`snow.scatter()` 拆开自己的雪人，`snow.reset()` 重铺雪地。
+- **页面切换**：只初始化一次。输入框只移动、大小没变时调用 `snow.refresh()`。离开会话时解绑自己的事件、取消订阅并调用 `snow.destroy()`。
 
-target 和 replyTarget 都可传单个元素、容器内的 CSS 选择器、元素集合，或返回它们的函数。推荐选择器，例如 target: ".other .avatar", replyTarget: ".mine .avatar"。飞行时重新取可见头像；被裁切、滚走、隐藏或缺少头像时，去球和来球分别落到聊天区左侧 34% 和右侧 62% 高度附近，不砸输入框。
+## 2. 接上对方：只传动作，不传坐标
 
-onImpact(element, incoming) 接收被击中头像（无头像时为 null）和是否来球；onBuild() 在本地完成雪人且还没收到对方雪人时触发。台词、自动回球和另一只雪人只在演示页处理，不向外发送消息。
+沿用你已有的消息通道。**发出去**时把动作交给聊天系统；**收到对方动作**时调用 `snow.receive(action)`，它只播放，不会再触发发送。
 
-别把演示页面的定时回球逻辑一起接进真实聊天。来球只交给 receive，不要把自己发出去的消息再回送给自己。
+| 动作 | 本地什么时候通知你 | 对方的动作怎么播 |
+| --- | --- | --- |
+| `snowball` | 雪球飞到目标时触发 `onEvent('snowball')` | `snow.receive('snowball')` 从对方头像飞向自己 |
+| `snowman` | 自己堆好且场上还没有对方的雪人时触发 `onBuild()` | `snow.receive('snowman')` 逐颗堆起另一只；已有则重播，没空位返回 false |
+| `firework` | 调用 `snow.fire()` 时触发 `onEvent('firework')` | `snow.receive('firework')` 放粉色烟花；自己刚放过金色且未合放时，60 秒内可金粉合放 |
+
+`snow.fire('rose')` 和收到对方烟花的效果相同，不触发发送。可用 `snow.hasLocal` / `snow.hasGuest` 判断双方的雪人是否在场。
+
+下面是**对接示例**。保留上面的 `mountSnow` 函数，**替换最后一行初始化**，不要再挂第二层雪。`chat` 代表你项目的聊天接口，`send` 和 `onPeerEvent` 需换成你自己的发送、订阅方法，不是组件自带的 API。
+
+~~~js
+const snow = mountSnow(document.querySelector('.chat-page'), action => {
+  chat.send({ type: 'snow-post', action })
+})
+
+// 只传入当前会话、来自对方、已去重的实时事件
+const unsubscribe = chat.onPeerEvent(event => {
+  if (event.type !== 'snow-post') return
+  if (['snowball', 'snowman', 'firework'].includes(event.action)) {
+    snow.receive(event.action)
+  }
+})
+
+// 离开会话时调用
+function unmountSnow() {
+  unsubscribe()
+  snow.destroy()
+}
+~~~
+
+动作放在消息元数据或独立事件里都行。不要把自己的发送回显、历史记录、流式增量当作对方的新动作。**不要复制试玩页里的定时回扔**，否则对方没回应也会飞回来一颗球。
+
+## 3. 如果对面是 AI
+
+以扔雪球为例，前端的收发接口不用换。需要给你现有的 AI 聊天链路补上两件事：
+
+1. **让 AI 知道发生了什么。** 收到 `{"type":"snow-post","action":"snowball"}`，在当前会话里告诉模型「对方向你扔了一颗雪球」。同理，`snowman` 表示对方堆好了雪人，`firework` 表示对方放了烟花。
+2. **让 AI 自己选动作。** 在结构化回复里加可选的 `action`，或提供一个动作工具。允许 `snowball`、`snowman`、`firework`，也允许不做动作。你自己的服务把选中的动作转成上面的事件发回前端，文字仍走原来的气泡。
+
+例如模型返回 `{"text":"别躲！","action":"snowball"}`，给用户显示「别躲！」，同时投递一次 `{"type":"snow-post","action":"snowball"}`。如果只回「这颗雪球好凉」，就只显示文字。**不要按正文关键词触发动画，也不要把动作从工具和最终回复各发一次。**
+
+### 接好后怎么检查？
+
+- 本地扔一颗，确认只发出一次 `snowball`。对方不回应时，不应该有回球。
+- 在已初始化的作用域单独调用 `snow.receive('snowball')`。能看到来球但真实聊天没反应，先查对方动作有没有送到当前会话；手动调用也看不到，再查挂载时机、容器尺寸和层级。
+- 自己先堆一只，再接收 `snowman`，有空位时应出现两只。自己先放烟花，再接收 `firework`，应能看到金粉合放。
 
 ## 许可
 
-[MIT](../LICENSE) · Sia-Archer。雪花的分层运动参考 [WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)。分发时请一并保留许可与 [NOTICE](./NOTICE)。
+[MIT](../LICENSE) · Sia-Archer。分发时请保留许可与 [NOTICE](./NOTICE)。雪花的分层运动参考 [WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)。
