@@ -405,9 +405,10 @@
       g.addColorStop(0,'#fff');g.addColorStop(.58,'#fafbff');g.addColorStop(1,'#c5d8ef')
       dot(x,y,r,g)
       if(glow>.003){
-        c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip()
-        light(x+.68*r,y-.34*r,r*1.48,'#ffbd69',.85*glow)
-        c.restore()
+        const sun=c.createRadialGradient(x+.5*r,y-.35*r,0,x+.5*r,y-.35*r,1.65*r)
+        sun.addColorStop(0,'#fff6be');sun.addColorStop(.36,'#ffc66f')
+        sun.addColorStop(.72,'#ffae595c');sun.addColorStop(1,'#ffae5900')
+        c.save();c.globalAlpha=.92*glow;dot(x,y,r,sun);c.restore()
       }
       if(angle==null){
         for(let j=1;j<10;j++)dot(x+r*.74*Math.sin(j*33),y+r*.54*Math.cos(j*14),r*.037,'#9ab6d355')
@@ -421,14 +422,19 @@
       const {gift,x}=man,age=t-man.t,up=motion.matches?0:clamp((t-look)/720,0,1)*clamp((3480-t+look)/1000,0,1)
       // Use the first shell's burst time, not the start of its flight.
       const since=flowers.length?t-flowers[0].t:-1
-      const glow=!motion.matches&&since>=0?Math.exp(-since*.0019):0
+      const glow=motion.matches ? (flowers.length ? .65 : 0) :
+        since<0 ? 0 : 1-clamp((since-520)/1750,0,1)
       c.save();c.translate(x,Y);dot(0,1,23,'#7797be77',3)
+      if(glow&&(!gift||age>=1730||motion.matches)){
+        c.save();light(7,-45,55,'#ffcb70',glow*.5);c.restore()
+      }
       const roll=gift&&!motion.matches?ease(age/460):1
       const dx=(roll-1)*42
       c.save();c.translate(dx,-16-3*Math.sin(Math.PI*roll));c.rotate(dx/18);ball(0,0,18,null,glow);c.restore()
       const step=gift&&!motion.matches?ease((age-410)/500):1
       if(step>0)ball((step-1)*37,-16-26*step-24*Math.sin(Math.PI*step),15,null,glow)
-      const pop=gift&&!motion.matches?ease((age-1060)/670):1
+      const landed=age-(gift?1730:0)
+      const pop=motion.matches?1:ease(1+landed/670)
       if(pop===1){
         for(const side of [-1,1]){
           line(side*11,-43,side*30,-54-6*up,'#945b41',2.6)
@@ -437,17 +443,27 @@
         }
       }
       if(pop>0){
-        c.save();c.translate((pop-1)*42,-16-49*pop-23*Math.sin(Math.PI*pop));ball(0,0,14,null,glow)
+        // Start the nod and blinks at landing, not when the first ball rolls in.
+        const awake=pop===1&&!motion.matches
+        const nod=awake&&landed<1400?Math.sin(landed*.013)*Math.exp(-landed*.004):0
+        const blink=awake&&(Math.abs(landed-290)<68||Math.abs(landed-3660)<58)
+        c.save();c.translate((pop-1)*42,-16-49*pop-23*Math.sin(Math.PI*pop)+2.4*nod)
+        c.rotate(.1*nod);ball(0,0,14,null,glow)
+        c.save()
         c.translate(0,-3*up)
         dot(-8,4,3.2,'#ffb8b0',1.9);dot(8,4,3.2,'#ffb8b0',1.9)
-        for(const i of [-5,5])dot(i,0,1.45,'#302a36',1.85)
+        for(const i of [-5,5])dot(i,0,1.45,'#302a36',blink ? .38 : 1.85)
         line(0,3,6,4-up*3,'#e67e32',2.6)
         for(let i=-1;i<=1;i++)dot(i*2.6,7-i*i,1,'#55464e')
         c.restore()
         if(pop===1){
-          c.save();c.translate(0,-65);c.scale(gift?-1:1,1)
+          c.scale(gift?-1:1,1)
           c.fillStyle='#be2335';c.beginPath();c.moveTo(-14,-9);c.bezierCurveTo(-9,-32,15,-32,20,-14);c.lineTo(11,-19);c.lineTo(14,-8);c.fill()
           line(-13,-10,13,-9,'#fffafa',6);ball(20,-14,5)
+        }
+        c.restore()
+        if(pop===1){
+          c.save();c.translate(0,-65);c.scale(gift?-1:1,1)
           const wave=motion.matches?0:Math.sin(t/350)*2
           line(-7,12,-18,26+wave,'#c82e42',6);line(-16,21+wave,-13,24+wave,'#ffd590',2)
           line(-12,11,12,12,'#da3549',6)
