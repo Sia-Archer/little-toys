@@ -404,12 +404,6 @@
       const g=c.createRadialGradient(x-r*.42,y-r*.47,0,x,y,r)
       g.addColorStop(0,'#fff');g.addColorStop(.58,'#fafbff');g.addColorStop(1,'#c5d8ef')
       dot(x,y,r,g)
-      if(glow>.003){
-        const sun=c.createRadialGradient(x+.5*r,y-.35*r,0,x+.5*r,y-.35*r,1.65*r)
-        sun.addColorStop(0,'#fff6be');sun.addColorStop(.36,'#ffc66f')
-        sun.addColorStop(.72,'#ffae595c');sun.addColorStop(1,'#ffae5900')
-        c.save();c.globalAlpha=.92*glow;dot(x,y,r,sun);c.restore()
-      }
       if(angle==null){
         for(let j=1;j<10;j++)dot(x+r*.74*Math.sin(j*33),y+r*.54*Math.cos(j*14),r*.037,'#9ab6d355')
       }else{
@@ -417,17 +411,18 @@
         for(let j=0;j<10;j++)dot(r*.72*Math.sin(j*33),r*.54*Math.cos(j*14),r*(j%3?.055:.093),'#92acd99e')
         c.restore()
       }
+      if(glow){
+        c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip()
+        light(x+.65*r,y-.62*r,1.38*r,'#ffbd69',glow)
+        c.restore()
+      }
     }
     function snowman(t,man){
       const {gift,x}=man,age=t-man.t,up=motion.matches?0:clamp((t-look)/720,0,1)*clamp((3480-t+look)/1000,0,1)
       // Use the first shell's burst time, not the start of its flight.
       const since=flowers.length?t-flowers[0].t:-1
-      const glow=motion.matches ? (flowers.length ? .65 : 0) :
-        since<0 ? 0 : 1-clamp((since-520)/1750,0,1)
+      const glow=.08+(!motion.matches&&since>=0 ? .85*Math.exp(-since*.0019) : 0)
       c.save();c.translate(x,Y);dot(0,1,23,'#7797be77',3)
-      if(glow&&(!gift||age>=1730||motion.matches)){
-        c.save();light(7,-45,55,'#ffcb70',glow*.5);c.restore()
-      }
       const roll=gift&&!motion.matches?ease(age/460):1
       const dx=(roll-1)*42
       c.save();c.translate(dx,-16-3*Math.sin(Math.PI*roll));c.rotate(dx/18);ball(0,0,18,null,glow);c.restore()
