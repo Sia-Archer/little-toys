@@ -400,10 +400,15 @@
     function line(x,y,u,v,color,w){
       c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.strokeStyle=color;c.lineWidth=w;c.lineCap='round';c.stroke()
     }
-    function ball(x,y,r,angle){
+    function ball(x,y,r,angle,glow=0){
       const g=c.createRadialGradient(x-r*.42,y-r*.47,0,x,y,r)
       g.addColorStop(0,'#fff');g.addColorStop(.58,'#fafbff');g.addColorStop(1,'#c5d8ef')
       dot(x,y,r,g)
+      if(glow>.003){
+        c.save();c.beginPath();c.arc(x,y,r,0,tau);c.clip()
+        light(x+.68*r,y-.34*r,r*1.48,'#ffbd69',.85*glow)
+        c.restore()
+      }
       if(angle==null){
         for(let j=1;j<10;j++)dot(x+r*.74*Math.sin(j*33),y+r*.54*Math.cos(j*14),r*.037,'#9ab6d355')
       }else{
@@ -414,12 +419,15 @@
     }
     function snowman(t,man){
       const {gift,x}=man,age=t-man.t,up=motion.matches?0:clamp((t-look)/720,0,1)*clamp((3480-t+look)/1000,0,1)
+      // Use the first shell's burst time, not the start of its flight.
+      const since=flowers.length?t-flowers[0].t:-1
+      const glow=!motion.matches&&since>=0?Math.exp(-since*.0019):0
       c.save();c.translate(x,Y);dot(0,1,23,'#7797be77',3)
       const roll=gift&&!motion.matches?ease(age/460):1
       const dx=(roll-1)*42
-      c.save();c.translate(dx,-16-3*Math.sin(Math.PI*roll));c.rotate(dx/18);ball(0,0,18);c.restore()
+      c.save();c.translate(dx,-16-3*Math.sin(Math.PI*roll));c.rotate(dx/18);ball(0,0,18,null,glow);c.restore()
       const step=gift&&!motion.matches?ease((age-410)/500):1
-      if(step>0)ball((step-1)*37,-16-26*step-24*Math.sin(Math.PI*step),15)
+      if(step>0)ball((step-1)*37,-16-26*step-24*Math.sin(Math.PI*step),15,null,glow)
       const pop=gift&&!motion.matches?ease((age-1060)/670):1
       if(pop===1){
         for(const side of [-1,1]){
@@ -429,7 +437,7 @@
         }
       }
       if(pop>0){
-        c.save();c.translate((pop-1)*42,-16-49*pop-23*Math.sin(Math.PI*pop));ball(0,0,14)
+        c.save();c.translate((pop-1)*42,-16-49*pop-23*Math.sin(Math.PI*pop));ball(0,0,14,null,glow)
         c.translate(0,-3*up)
         dot(-8,4,3.2,'#ffb8b0',1.9);dot(8,4,3.2,'#ffb8b0',1.9)
         for(const i of [-5,5])dot(i,0,1.45,'#302a36',1.85)
