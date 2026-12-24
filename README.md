@@ -10,19 +10,21 @@
 
 你堆好一只雪人，黑猫就挨着它再堆一只。两顶圣诞帽，一顶向左，一顶向右。**烟花一开，两只雪人会一起抬头看。**
 
-**[在线试玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[看演示视频 ↗](https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4)　·　[接入网页或 AI 聊天](./snow-post/README.md)
+**[在线试玩 ↗](https://sia-archer.github.io/little-toys/snow-post/)**　·　[看演示视频 ↗](https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4?v=window-1)　·　[接入网页或 AI 聊天](./snow-post/README.md)
 
 <p align="center">
-  <a href="https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4"><img src="./snow-post/media/demo.webp" width="300" alt="雪夜来信：黑猫回扔雪球、堆雪人和放烟花，点击观看高清演示"></a>
+  <a href="https://sia-archer.github.io/little-toys/snow-post/media/demo.mp4?v=window-1"><img src="./snow-post/media/demo.webp?v=window-1" width="300" alt="雪夜来信：黑猫回扔雪球、堆雪人和放烟花，点击观看高清演示"></a>
 </p>
 
 ### 雪夜来信 · 最近更新
 
+- **圣诞树和雪窗**：桌面端是缩到 80% 的小手机，手机上直接铺满屏幕。消息可以从玻璃按钮和输入框下方滚过，雪人还站在输入框上。
+- **和黑猫一起玩**：点「＋」请黑猫回扔、堆雪人或放烟花。想自己动手，点旁边的雪人和烟花图标，或者直接拖动雪球。
 - **雪人会眨眼了**：第三颗雪球落稳，小脑袋带着帽子轻轻晃一下，再眨眨眼。黑猫堆的那只也会。
 - **烟花会照亮雪人**：两只一起抬头，烟花绽开时，脸和肚子映上一层暖金色，再慢慢变回雪白。
 - **积雪会留下滚痕**：新搓的球和现成的球都能沿着输入框滚。滚过的地方会变薄，飘下来的雪花会把它慢慢填平。
 
-已经接入？用新版 [snow.js](./snow-post/snow.js) 替换旧文件，重新部署即可。挂载方式和聊天事件都没变。若还看到旧效果，刷新页面或更新脚本地址的版本号。
+已经接入？雪窗和玻璃控件属于试玩页，不会改变你自己的聊天 UI。更新特效只需替换 [snow.js](./snow-post/snow.js) 并重新部署，原有挂载方式和聊天事件不变。
 
 ### 试玩《雪夜来信》 · Snow Post
 
@@ -30,7 +32,7 @@
 - **堆雪人**：把雪球一颗颗叠起来，第三颗放上去，雪人就戴上圣诞帽、围上红围巾了。想重新堆？在它身上横着搓一下。
 - **放烟花**：点输入框旁的烟花按钮。你先放金色，黑猫再添上粉色，两种颜色一起在夜空里绽开。
 
-给黑猫发「回扔」「堆雪人」或「放烟花」，也能让它先动手。试玩是单机演示，黑猫按预设台词回应，输入的文字不会上传。下载后打开 `snow-post/index.html` 也能离线玩。
+给黑猫发「回扔」「堆雪人」或「放烟花」，也能让它先动手。试玩是单机演示，黑猫按预设台词回应，输入的文字不会上传。麦克风和通话图标仅作展示，不会录音或拨号。下载后打开 `snow-post/index.html` 也能离线玩。
 
 ### 想让自己的聊天框也下雪？
 

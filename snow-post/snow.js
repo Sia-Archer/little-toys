@@ -2,7 +2,7 @@
 (() => {
   const tau=Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v))
   const ease=t=>1-(1-clamp(t,0,1))**3
-  window.SnowPost = function({root,ledge,target,replyTarget,skyTop,onBuild,onImpact,onEvent=()=>{}}) {
+  window.SnowPost = function({root,ledge,target,replyTarget,skyTop,displayScale=()=>1,onFiguresChange,onBuild,onImpact,onEvent=()=>{}}) {
     const layer=document.createElement('canvas'), rail=document.createElement('div')
     layer.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:10'
     rail.style.cssText='position:absolute;z-index:11;cursor:grab;touch-action:none;user-select:none;-webkit-touch-callout:none'
@@ -52,8 +52,18 @@
     // Follow a translating composer too, not just changes to its size.
     let restY,ratio,crumbs=[]
     const pile=new Float32Array(129)
+    // Keep the canvas, gesture rail and moving avatars in local CSS pixels
+    // when a host scales the whole scene (e.g. a desktop phone preview).
+    let zoom=1, hasFigure=false
+    function bounds(el){
+      const b=el.getBoundingClientRect()
+      if(zoom===1)return b
+      return {left:b.left/zoom,right:b.right/zoom,top:b.top/zoom,bottom:b.bottom/zoom,
+              width:b.width/zoom,height:b.height/zoom}
+    }
     function scale(){
-      const a=root.getBoundingClientRect(),b=ledge.getBoundingClientRect(),k=Math.min(devicePixelRatio,2)
+      zoom=displayScale()
+      const a=bounds(root),b=bounds(ledge),k=Math.min(devicePixelRatio,2)
       if(!a.width||!a.height||b.width<=40)return
       const left=b.left-a.left+20,right=b.right-a.left-20,y=b.top-a.top-2
       const resize=W!==a.width||H!==a.height||ratio!==k
@@ -105,6 +115,10 @@
       })
     }
     function hit(){
+      if(hasFigure!==!!(man||guest)){
+        hasFigure=!hasFigure
+        onFiguresChange?.(hasFigure)
+      }
       rail.replaceChildren()
       for(const item of [...balls.filter(b=>b.base),...figures()]){
         const h=document.createElement('div')
@@ -196,8 +210,8 @@
       for(const q of balls)if(q.base===b)q.x+=dx
     }
     function point(e){
-      const a=root.getBoundingClientRect()
-      return {x:e.clientX-a.left,y:Y-e.clientY+a.top,t:e.timeStamp}
+      const a=bounds(root)
+      return {x:e.clientX/zoom-a.left,y:Y-e.clientY/zoom+a.top,t:e.timeStamp}
     }
     rail.onpointerdown=e=>{
       if(drag||e.button!==0)return
@@ -262,7 +276,7 @@
     }
     // Resolve selectors on every frame: lists can scroll or recycle avatar elements.
     function aim(back,incoming=back){
-      const a=root.getBoundingClientRect()
+      const a=bounds(root)
       const bottom=Math.max(0,Math.min(Y-28,H-170))
       const top=Math.min(clamp(H*.12,64,96),Math.max(0,bottom-120))
       const end=Math.max(top+120,bottom)
@@ -273,7 +287,7 @@
       let best=null,score=Infinity
       for(const el of list){
         if(!el?.isConnected||!el.getBoundingClientRect)continue
-        const b=el.getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2
+        const b=bounds(el),cx=b.left+b.width/2,cy=b.top+b.height/2
         const x=cx-a.left,y=cy-a.top
         if(!b.width||!b.height||x<0||x>W||y<0||y>=Y-24||incoming&&(y<top||y>end))continue
         let hidden=false
@@ -281,7 +295,7 @@
           const style=getComputedStyle(p)
           if(style.visibility==='hidden'||style.display==='none'){hidden=true;break}
           if(p!==el&&(style.overflowX!=='visible'||style.overflowY!=='visible')){
-            const clip=p.getBoundingClientRect()
+            const clip=bounds(p)
             if(cx<clip.left||cx>clip.right||cy<clip.top||cy>clip.bottom){hidden=true;break}
           }
         }
