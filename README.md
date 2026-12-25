@@ -1,5 +1,7 @@
 # Little Toys · 前端小玩意
 
+作者：[Sia-Archer](https://github.com/Sia-Archer) · [使用许可](#使用许可)
+
 一些可以直接试玩、也可以加到自己网页里的交互小组件。原生 JavaScript，无依赖。
 
 ## 01　圣诞雪景 · 让聊天框下雪
@@ -42,4 +44,10 @@
 
 雪景运动的灵感来自 [WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)，小玩意的收纳方式参考了 [fidgets](https://github.com/zziying/fidgets)。
 
-[MIT](./LICENSE) © 2026 Sia-Archer · [雪景致谢与许可](./snow-post/NOTICE)
+## 使用许可
+
+- **后续新增原创内容**：个人非商业使用、修改和分享请保留作者、作品名、来源和许可；商用须事先取得书面授权。详见[个人非商业使用许可](./LICENSE)。
+- **已发布的雪景**：[11e6d6b](https://github.com/Sia-Archer/little-toys/tree/11e6d6bb619841dcac0b8eebedc2b2b9c083e3f6) 及此前按 [MIT](./LICENSE-MIT) 发布的内容仍按原许可使用。本次仅补署名和许可说明，原有雪景特效不变。
+- **第三方内容**：请保留[雪景致谢与许可](./snow-post/NOTICE)。
+
+署名示例：[雪夜来信 · Snow Post](https://github.com/Sia-Archer/little-toys/tree/main/snow-post) — Sia-Archer

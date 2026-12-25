@@ -1,3 +1,36 @@
+/*!
+ * Snow Post · 雪夜来信 — Sia-Archer
+ * https://github.com/Sia-Archer/little-toys/tree/main/snow-post
+ * This script's existing implementation is MIT-licensed (11e6d6b).
+ * 本文件沿用已发布的 MIT 实现。复制或分发时请保留以下版权及许可声明。
+ * 仓库新增原创内容另见 https://github.com/Sia-Archer/little-toys/blob/main/LICENSE
+ *
+ * Snow Post · Snowfall motion reference: WINTER_IS_COMING
+ * https://github.com/yike-shi/WINTER_IS_COMING
+ *
+ * MIT License
+ *
+ * Copyright (c) 2026 Sia-Archer
+ * Copyright (c) 2026 Shi Yike
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the "Software"), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in all
+ * copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ * SOFTWARE.
+ */
 /* Snow Post · browser script. All coordinates in CSS pixels. */
 (() => {
   const tau=Math.PI*2, clamp=(v,a,b)=>Math.max(a,Math.min(b,v))

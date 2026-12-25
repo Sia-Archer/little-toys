@@ -1,5 +1,7 @@
 # Snow Post · 给现有聊天前端加上圣诞雪景
 
+作者：[Sia-Archer](https://github.com/Sia-Archer) · [署名与许可](#许可)
+
 在输入框上滚雪球，扔向对方头像，堆雪人、放烟花。你可以只装本地特效，也可以让聊天另一端的人或 AI 回扔雪球、送雪人、和你一起放烟花。
 
 **只需引入 [snow.js](./snow.js)**（原生 JavaScript + Canvas，无依赖）。[黑猫试玩](https://sia-archer.github.io/little-toys/snow-post/) 的 [index.html](./index.html) 是参考实现，里面的聊天 UI、固定台词和自动回扔都不需要搬进你的项目。
@@ -95,4 +97,10 @@ function unmountSnow() {
 
 ## 许可
 
-[MIT](../LICENSE) · Sia-Archer。分发时请保留许可与 [NOTICE](./NOTICE)。雪花的分层运动参考 [WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)。
+目前的 [snow.js](./snow.js) 沿用已按 [MIT](../LICENSE-MIT) 发布的特效实现。单独下载时，文件头已包含作者、来源和完整 MIT 声明。打包或压缩后分发时，请保留版权及许可声明，可随包附在许可文件中。
+
+落雪的分层运动参考 [WINTER_IS_COMING](https://github.com/yike-shi/WINTER_IS_COMING)，详见 [NOTICE](./NOTICE)。
+
+后续新增原创内容依[个人非商业使用许可](../LICENSE)提供，须保留署名和来源，商用须另获书面授权。旧版 MIT 不变。
+
+署名示例：Snow Post · Sia-Archer — https://github.com/Sia-Archer/little-toys

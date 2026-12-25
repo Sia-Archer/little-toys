@@ -1,21 +1,37 @@
-MIT License
-
+Little Toys · 个人非商业使用许可
 Copyright (c) 2026 Sia-Archer
+https://github.com/Sia-Archer/little-toys
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+一、适用范围
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+本许可仅适用于自引入本许可的提交起，Sia-Archer 在本仓库新增并有权授权的
+原创内容，包括代码、界面设计、插画、角色造型、动画、文字和演示素材中的
+原创表达。文件另有许可声明的，依其声明。以下内容不受本许可的限制：
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+- 已按 MIT 发布的内容，包括提交 11e6d6bb619841dcac0b8eebedc2b2b9c083e3f6
+  中按 MIT 提供的版本及其在后续版本中沿用的部分。原许可见 LICENSE-MIT。
+- 第三方内容，依各自许可使用。雪景的落雪运动参考与声明见 snow-post/NOTICE。
+- 依法无需许可的使用。
+
+同一文件含有不同来源的内容时，分别适用各自的许可。旧版或第三方的许可
+不自动覆盖新增原创内容；本许可也不撤回或缩减旧版已授予的权利。
+
+二、允许的使用与署名
+
+遵守以下条件，个人可以免费学习、复制、修改、自用、集成到个人非商业项目中，
+也可以非商业展示或分享原版、修改版。
+
+使用、修改或分享时，请保留作者 Sia-Archer、作品名、来源链接和本许可。
+分发副本时请附上完整许可，修改过的版本请标明改动，不得冒充原作。
+公开展示或集成时，请在作品、说明页或关于页等可见位置保留署名和来源。
+雪景署名示例：Snow Post · Sia-Archer — https://github.com/Sia-Archer/little-toys
+
+三、商业使用
+
+未经 Sia-Archer 事先书面授权，不得将本许可覆盖的内容用于商业目的，包括
+售卖、付费代搭建、商业产品或服务、付费模板、广告变现或商业推广。
+修改、改名、拆分或与其他代码组合，不免除本许可对其中受保护内容的要求。
+
+四、其他
+
+未明确授予的权利由权利人保留。作品按现状提供，在法律允许范围内不作担保。
